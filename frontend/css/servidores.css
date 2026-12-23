@@ -1,0 +1,258 @@
+.boton-nuevo {
+    padding: 12px 24px;
+    white-space: nowrap;
+}
+
+.boton-guardar {
+    padding: 12px 24px;
+}
+
+.boton-cancelar {
+    border: 1px solid var(--borde);
+    border-radius: 9999px;
+    padding: 12px 24px;
+    font-size: 14px;
+    background: var(--paper);
+}
+
+.boton-cancelar:hover {
+    background: var(--bone);
+}
+
+.panel-listado {
+    height: auto;
+}
+
+.barra-filtros {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.buscador {
+    position: relative;
+    flex: 1;
+}
+
+.buscador i {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    color: #777;
+    pointer-events: none;
+}
+
+.buscador .form-control {
+    padding-left: 44px;
+    min-height: 44px;
+    font-size: 13px;
+}
+
+.filtro-select {
+    width: auto;
+    min-height: 44px;
+    border: 1px solid var(--ash);
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.form-select:focus {
+    border-color: var(--forest);
+    box-shadow: none;
+    outline: 2px solid var(--periwinkle);
+}
+
+.servidor-celda {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.servidor-icono {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--bone);
+    border: 1px solid var(--borde);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.servidor-nombre {
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.servidor-tipo {
+    font-size: 11px;
+    color: #777;
+}
+
+.sistema-version {
+    display: block;
+    color: #777;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.estado-inactivo {
+    background: #eeeeee;
+    color: #666666;
+}
+
+.entorno-etiqueta {
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    padding: 5px 9px;
+    font-size: 11px;
+}
+
+.acciones-tabla {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.boton-accion {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: #666;
+    font-size: 15px;
+}
+
+.boton-accion:hover {
+    background: var(--bone);
+    border-color: var(--borde);
+    color: var(--inkstone);
+}
+
+.boton-accion.editar:hover {
+    background: var(--periwinkle);
+}
+
+.boton-accion.cambiar-estado:hover {
+    background: var(--butter);
+}
+
+.pie-tabla {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--borde);
+    font-size: 12px;
+    color: #777;
+}
+
+.tabla-vacia {
+    text-align: center;
+    padding: 48px 16px !important;
+    color: #777 !important;
+}
+
+.tabla-vacia i {
+    display: block;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.modal-personalizado {
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background: var(--paper);
+}
+
+.modal-personalizado .modal-header {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--borde);
+    align-items: flex-start;
+}
+
+.modal-personalizado .modal-title {
+    font-size: 30px;
+    letter-spacing: -1px;
+    font-weight: 400;
+}
+
+.modal-personalizado .modal-body {
+    padding: 28px;
+}
+
+.modal-personalizado .modal-footer {
+    padding: 20px 28px;
+    border-top: 1px solid var(--borde);
+}
+
+.modal-personalizado .form-label {
+    font-size: 13px;
+}
+
+.modal-personalizado .form-select {
+    min-height: 52px;
+    font-size: 14px;
+    border-color: var(--ash);
+    border-radius: 4px;
+}
+
+.detalle-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-wrap: anywhere;
+}
+
+.detalle-campo small {
+    color: #777;
+    font-size: 12px;
+}
+
+.detalle-campo span {
+    font-size: 14px;
+}
+
+.notificacion-toast {
+    background: var(--paper);
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--forest);
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.notificacion-toast .toast-body {
+    font-size: 13px;
+}
+
+@media (max-width: 767px) {
+
+    .barra-filtros {
+        flex-wrap: wrap;
+    }
+
+    .buscador {
+        flex-basis: 100%;
+    }
+
+    .filtro-select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .pie-tabla {
+        flex-direction: column;
+    }
+
+    .modal-personalizado .modal-header,
+    .modal-personalizado .modal-body,
+    .modal-personalizado .modal-footer {
+        padding: 20px;
+    }
+}

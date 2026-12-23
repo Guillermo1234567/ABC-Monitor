@@ -1,0 +1,16 @@
+node_modules/
+dist/
+
+.env
+.env.*
+!.env.example
+!.env.qa.example
+
+*.log
+*.zip
+
+backups/
+respaldos/
+
+.DS_Store
+Thumbs.db

@@ -1,0 +1,83 @@
+name: abc-monitor-qa
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: abc_monitor_qa
+      MYSQL_USER: abc_qa
+      MYSQL_PASSWORD: ${QA_MYSQL_PASSWORD:?Genere .env.qa}
+      MYSQL_ROOT_PASSWORD: ${QA_MYSQL_ROOT_PASSWORD:?Genere .env.qa}
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - datos_mysql:/var/lib/mysql
+      - ./database/abc_monitor.sql:/schema/abc_monitor.sql:ro
+      - ./database/migrations/001_procedencia_monitoreo.sql:/schema/001_procedencia_monitoreo.sql:ro
+      - ./qa/inicializar-mysql.sh:/docker-entrypoint-initdb.d/01-abc-monitor-qa.sh:ro
+    networks: [qa]
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD="$$MYSQL_PASSWORD" mysql --protocol=TCP --host=127.0.0.1 --user="$$MYSQL_USER"
+          --database=abc_monitor_qa --execute="SELECT origen FROM monitoreo_servidor LIMIT 1" >/dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  backend:
+    build:
+      context: .
+      dockerfile: qa/backend.Dockerfile
+    init: true
+    environment:
+      APP_ENV: qa
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3001"
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: abc_monitor_qa
+      DB_USER: abc_qa
+      DB_PASSWORD: ${QA_MYSQL_PASSWORD:?Genere .env.qa}
+      JWT_SECRET: ${QA_JWT_SECRET:?Genere .env.qa}
+      QA_ADMIN_PASSWORD: ${QA_ADMIN_PASSWORD:?Genere .env.qa}
+      QA_OPERADOR_PASSWORD: ${QA_OPERADOR_PASSWORD:?Genere .env.qa}
+    ports:
+      - "127.0.0.1:3001:3001"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks: [qa]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/qa-api/health').then(r=>{if(!r.ok)process.exitCode=1}).catch(()=>{process.exitCode=1})"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+      start_period: 10s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: qa/frontend.Dockerfile
+    ports:
+      - "127.0.0.1:5502:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [qa]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+
+networks:
+  qa:
+    name: abc-monitor-qa-net
+
+volumes:
+  datos_mysql:
+    name: abc-monitor-qa-mysql

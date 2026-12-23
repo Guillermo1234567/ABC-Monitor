@@ -1,0 +1,391 @@
+
+.configuracion-reporte .form-label {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 8px;
+}
+
+.configuracion-reporte .form-control,
+.configuracion-reporte .form-select {
+    min-height: 45px;
+    font-size: 13px;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+}
+
+.configuracion-reporte .form-control:focus,
+.configuracion-reporte .form-select:focus {
+    border-color: #00543d;
+    box-shadow: 0 0 0 3px rgba(0, 84, 61, 0.08);
+}
+
+.acciones-configuracion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.encabezado-reporte {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 0 5px;
+}
+
+.encabezado-reporte h2 {
+    font-size: 23px;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.informacion-generacion {
+    text-align: right;
+}
+
+.informacion-generacion span {
+    display: block;
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 6px;
+}
+
+.informacion-generacion strong {
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.panel-reporte {
+    height: 100%;
+}
+
+.grafico-reporte {
+    position: relative;
+    height: 310px;
+    margin-top: 24px;
+}
+
+.rendimiento-reporte {
+    margin-top: 20px;
+}
+
+.rendimiento-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+.rendimiento-item:last-child {
+    border-bottom: none;
+}
+
+.rendimiento-icono {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.fondo-verde {
+    background: #e5f2ec;
+    color: #00543d;
+}
+
+.fondo-azul {
+    background: #e2ecfb;
+    color: #315b91;
+}
+
+.fondo-amarillo {
+    background: #fff7d5;
+    color: #917322;
+}
+
+.fondo-rosa {
+    background: #fae5f7;
+    color: #8b477d;
+}
+
+.rendimiento-item span {
+    display: block;
+    font-size: 11px;
+    color: #777;
+    margin-bottom: 4px;
+}
+
+.rendimiento-item strong {
+    display: block;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.disponibilidad-reporte {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 120px;
+}
+
+.barra-disponibilidad {
+    flex: 1;
+    height: 6px;
+    background: #eeeeee;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.barra-disponibilidad span {
+    display: block;
+    height: 100%;
+    border-radius: 10px;
+}
+
+.disponibilidad-reporte small {
+    min-width: 44px;
+    text-align: right;
+    font-size: 11px;
+}
+
+.resumen-incidencias {
+    padding: 0 24px 24px;
+}
+
+.incidencia-reporte {
+    padding: 20px;
+    border-radius: 7px;
+}
+
+.incidencia-reporte span {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.incidencia-reporte strong {
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.incidencia-alta {
+    background: #fce5e5;
+    color: #a83b3b;
+}
+
+.incidencia-media {
+    background: #fff7d5;
+    color: #917322;
+}
+
+.incidencia-baja {
+    background: #e2ecfb;
+    color: #315b91;
+}
+
+.severidad-reporte {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.severidad-alta {
+    background: #fce5e5;
+    color: #a83b3b;
+}
+
+.severidad-media {
+    background: #fff7d5;
+    color: #917322;
+}
+
+.severidad-baja {
+    background: #e2ecfb;
+    color: #315b91;
+}
+
+.severidad-desconocida {
+    background: #eeeeee;
+    color: #777;
+}
+
+.conclusion-reporte > p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #555;
+    margin: 18px 0;
+}
+
+.nota-reporte {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px;
+    background: #f7f7f7;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.exportacion-reporte {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.exportacion-reporte h2 {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 6px;
+}
+
+.exportacion-reporte p {
+    color: #777;
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.botones-exportacion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.boton-exportar {
+    border: 1px solid var(--borde);
+    border-radius: 30px;
+    padding: 12px 20px;
+    font-size: 12px;
+    background: #ffffff;
+}
+
+.boton-exportar:hover {
+    background: #f0f0f0;
+}
+
+@media (max-width: 767px) {
+    .acciones-configuracion,
+    .encabezado-reporte,
+    .exportacion-reporte {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .informacion-generacion {
+        text-align: left;
+    }
+
+    .acciones-configuracion button {
+        width: 100%;
+    }
+
+    .resumen-incidencias {
+        padding: 0 15px 18px;
+    }
+
+    .botones-exportacion {
+        width: 100%;
+    }
+
+    .botones-exportacion button {
+        flex: 1;
+    }
+}
+
+@page {
+    size: A4 landscape;
+    margin: 12mm;
+}
+
+@media print {
+    body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .sidebar,
+    .sidebar-overlay,
+    .barra-superior,
+    .encabezado-dashboard,
+    .configuracion-reporte,
+    .exportacion-reporte,
+    .dashboard-footer {
+        display: none !important;
+    }
+
+    .contenido-principal {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    .dashboard-contenido {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+    }
+
+    .panel,
+    .tarjeta-metrica {
+        box-shadow: none !important;
+    }
+
+    .tarjeta-metrica,
+    .panel-reporte,
+    .conclusion-reporte,
+    .incidencia-reporte,
+    tr {
+        break-inside: avoid;
+    }
+
+    .table-responsive {
+        overflow: visible !important;
+    }
+
+    .tabla-recursos {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    .tabla-recursos th,
+    .tabla-recursos td {
+        font-size: 10px !important;
+        padding: 8px !important;
+        white-space: normal !important;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    .grafico-reporte {
+        height: 240px;
+    }
+
+    .encabezado-reporte {
+        padding-top: 0;
+    }
+
+    #resultadoReporte > .row > .col-xl-3 {
+        width: 25%;
+    }
+
+    #resultadoReporte > .row > .col-xl-8 {
+        width: 66.6667%;
+    }
+
+    #resultadoReporte > .row > .col-xl-4 {
+        width: 33.3333%;
+    }
+}

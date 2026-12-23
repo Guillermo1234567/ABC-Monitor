@@ -1,0 +1,784 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reportes de monitoreo | ABC Monitor</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"  rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous"  rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/servidores.css">
+    <link rel="stylesheet" href="css/reportes.css">
+    <script src="js/auth.js"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="marca">
+            <i class="bi bi-activity"></i>
+            abc.monitor
+        </a>
+
+        <div class="menu-contenido">
+
+            <p class="menu-titulo">GENERAL</p>
+
+            <nav class="menu-navegacion">
+
+                <a href="dashboard.html" class="menu-link">
+                    <i class="bi bi-grid"></i>
+                    Resumen
+                </a>
+
+                <a href="servidores.html" class="menu-link">
+                    <i class="bi bi-hdd-network"></i>
+                    Servidores
+                </a>
+
+                <a href="bases-datos.html" class="menu-link">
+                    <i class="bi bi-database"></i>
+                    Bases de datos
+                </a>
+
+                <p class="menu-titulo mt-4">SUPERVISIÓN</p>
+
+                <a href="monitoreo-servidores.html" class="menu-link">
+                    <i class="bi bi-activity"></i>
+                    Monitoreo de servidores
+                </a>
+
+                <a href="monitoreo-bd.html" class="menu-link">
+                    <i class="bi bi-database-check"></i>
+                    Monitoreo de BD
+                </a>
+
+                <a href="alertas.html" class="menu-link">
+                    <i class="bi bi-bell"></i>
+                    Alertas
+                    <span class="contador-alertas" id="contadorAlertas">0</span>
+                </a>
+
+                <a href="historial.html" class="menu-link">
+                    <i class="bi bi-clock-history"></i>
+                    Historial
+                </a>
+
+                <a href="reportes.html" class="menu-link activo">
+                    <i class="bi bi-file-earmark-bar-graph"></i>
+                    Reportes
+                </a>
+
+            </nav>
+
+        </div>
+
+        <div class="sidebar-footer">
+
+            <div class="perfil-usuario">
+
+                <div class="avatar">AD</div>
+
+                <div>
+                    <p class="mb-0">Administrador</p>
+                    <small>Personal de TI</small>
+                </div>
+
+            </div>
+
+            <a href="index.html" class="menu-link">
+                <i class="bi bi-box-arrow-left"></i>
+                Cerrar sesión
+            </a>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="contenido-principal">
+
+        <header class="barra-superior">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button class="btn boton-menu"
+                        id="botonMenu"
+                        aria-label="Abrir menú"
+                        aria-expanded="false"
+                        aria-controls="sidebar">
+
+                    <i class="bi bi-list"></i>
+
+                </button>
+
+                <span class="text-secondary small">
+                    Panel de administración / Reportes
+                </span>
+
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+
+                <span class="etiqueta-demo">
+                    <span class="punto-estado"></span>
+                    Reportes de monitoreo
+                </span>
+
+                <a href="alertas.html" class="boton-icono" aria-label="Alertas">
+                    <i class="bi bi-bell"></i>
+                </a>
+
+                <div class="avatar">AD</div>
+
+            </div>
+
+        </header>
+
+        <div class="dashboard-contenido">
+
+            <section class="encabezado-dashboard">
+
+                <div>
+
+                    <p class="text-secondary small mb-2">
+                        Análisis de infraestructura
+                    </p>
+
+                    <h1>Reportes de monitoreo.</h1>
+
+                    <p class="text-secondary mb-0">
+                        Consulta informes sobre el rendimiento de tu infraestructura.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <section class="panel configuracion-reporte mb-4 d-none" id="configuracionReporte">
+
+                <div class="panel-encabezado">
+
+                    <div>
+
+                        <h2>Configuración del reporte</h2>
+
+                        <p>
+                            Selecciona el periodo y los recursos que deseas analizar.
+                        </p>
+
+                    </div>
+
+                    <i class="bi bi-sliders"></i>
+
+                </div>
+
+                <form id="formReporte">
+
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label for="nombreReporte" class="form-label">Título del reporte</label>
+                            <input id="nombreReporte" class="form-control" maxlength="150" required>
+                        </div>
+
+                        <div class="col-md-6 col-xl-3">
+
+                            <label for="periodoReporte" class="form-label">
+                                Periodo del reporte
+                            </label>
+
+                            <select class="form-select" id="periodoReporte">
+
+                                <option value="diario">Diario</option>
+                                <option value="semanal">Semanal</option>
+                                <option value="mensual">Mensual</option>
+                                <option value="personalizado">Personalizado</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-6 col-xl-3">
+
+                            <label for="tipoRecurso" class="form-label">
+                                Tipo de recurso
+                            </label>
+
+                            <select class="form-select" id="tipoRecurso">
+
+                                <option value="">Todos los recursos</option>
+                                <option value="Servidor">Servidores</option>
+                                <option value="Base de datos">Bases de datos</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-6 col-xl-3">
+
+                            <label for="fechaDesde" class="form-label">
+                                Fecha inicial
+                            </label>
+
+                            <input type="date"
+                                   class="form-control"
+                                   id="fechaDesde"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6 col-xl-3">
+
+                            <label for="fechaHasta" class="form-label">
+                                Fecha final
+                            </label>
+
+                            <input type="date"
+                                   class="form-control"
+                                   id="fechaHasta"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <p class="text-danger small mt-3 d-none" id="errorReporte">
+                        Selecciona un rango de fechas válido.
+                    </p>
+
+                    <div class="acciones-configuracion">
+
+                        <span class="text-secondary small">
+
+                            <i class="bi bi-info-circle me-1"></i>
+                            Los reportes utilizan las mediciones almacenadas en el historial.
+
+                        </span>
+
+                        <button type="submit" id="generarReporte" class="btn boton-principal boton-nuevo">
+
+                            <i class="bi bi-file-earmark-bar-graph me-2"></i>
+                            Generar reporte
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section class="panel configuracion-reporte mb-4">
+                <div class="panel-encabezado">
+                    <div>
+                        <h2>Reportes guardados</h2>
+                        <p id="resumenReportes">Consultando reportes…</p>
+                    </div>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <input type="search" class="form-control" id="buscarReporte" maxlength="100"
+                               aria-label="Buscar reporte" placeholder="Buscar por título o usuario">
+                    </div>
+                    <div class="col-md-3">
+                        <select id="filtroPeriodo" class="form-select" aria-label="Tipo de reporte">
+                            <option value="">Todos los periodos</option>
+                            <option>Diario</option><option>Semanal</option>
+                            <option>Mensual</option><option>Personalizado</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select id="filtroTipoRecurso" class="form-select" aria-label="Recursos incluidos">
+                            <option value="">Cualquier alcance</option>
+                            <option value="Todos">Todos los recursos</option>
+                            <option value="Servidor">Servidores</option>
+                            <option value="Base de datos">Bases de datos</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="text-secondary small" id="estadoReportes" role="status"></p>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead><tr><th>Título</th><th>Periodo</th><th>Recursos</th><th>Generación</th><th>Acciones</th></tr></thead>
+                        <tbody id="listaReportes"></tbody>
+                    </table>
+                </div>
+                <div class="d-flex justify-content-end align-items-center gap-3">
+                    <button type="button" class="boton-accion" id="reporteAnterior" aria-label="Página anterior" disabled>
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <span id="paginaReportes">—</span>
+                    <button type="button" class="boton-accion" id="reporteSiguiente" aria-label="Página siguiente" disabled>
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <p class="text-secondary small configuracion-reporte">
+                Los resultados pueden incluir registros iniciales de demostración. El esquema no registra su procedencia.
+            </p>
+            <p id="estadoDetalle" class="configuracion-reporte" role="status"></p>
+
+            <div id="resultadoReporte" class="d-none">
+
+                <section class="encabezado-reporte mb-4">
+
+                    <div>
+
+                        <p class="text-secondary small mb-1">
+                            Empresa ABC — Área de TI
+                        </p>
+
+                        <h2 id="tituloReporte">
+                            Reporte diario de monitoreo
+                        </h2>
+
+                        <p class="text-secondary small mb-0" id="rangoReporte"></p>
+
+                        <p class="text-secondary small mb-0" id="recursoReporte"></p>
+                        <p class="text-secondary small mb-0" id="autorReporte"></p>
+
+                    </div>
+
+                    <div class="informacion-generacion">
+
+                        <span>Fecha de generación</span>
+
+                        <strong id="fechaGeneracion">—</strong>
+
+                    </div>
+
+                </section>
+
+                <p class="text-secondary small">
+                    Los resultados pueden incluir registros iniciales de demostración. El esquema no registra su procedencia.
+                    Los promedios, el desglose por recurso y las alertas del detalle se recalculan con los datos actuales.
+                </p>
+
+                <section class="row g-3 mb-4">
+
+                    <div class="col-sm-6 col-xl-3">
+
+                        <article class="tarjeta-metrica acento-azul">
+
+                            <div class="metrica-encabezado">
+                                <span>Total de mediciones</span>
+                                <i class="bi bi-activity"></i>
+                            </div>
+
+                            <div class="metrica-valor" id="totalMediciones">00</div>
+
+                            <p class="metrica-detalle">
+                                Registros del periodo
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="col-sm-6 col-xl-3">
+
+                        <article class="tarjeta-metrica acento-verde">
+
+                            <div class="metrica-encabezado">
+                                <span>Disponibilidad</span>
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+
+                            <div class="metrica-valor" id="totalDisponibilidad">—</div>
+
+                            <p class="metrica-detalle">
+                                Mediciones disponibles
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="col-sm-6 col-xl-3">
+
+                        <article class="tarjeta-metrica acento-rosa">
+
+                            <div class="metrica-encabezado">
+                                <span>Incidencias</span>
+                                <i class="bi bi-exclamation-triangle"></i>
+                            </div>
+
+                            <div class="metrica-valor" id="totalIncidencias">00</div>
+
+                            <p class="metrica-detalle">
+                                Alertas del periodo
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="col-sm-6 col-xl-3">
+
+                        <article class="tarjeta-metrica acento-amarillo">
+
+                            <div class="metrica-encabezado">
+                                <span>Recursos analizados</span>
+                                <i class="bi bi-hdd-stack"></i>
+                            </div>
+
+                            <div class="metrica-valor" id="totalRecursos">00</div>
+
+                            <p class="metrica-detalle">
+                                Recursos con mediciones
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <section class="row g-3 mb-4">
+
+                    <div class="col-xl-8">
+
+                        <article class="panel panel-reporte">
+
+                            <div class="panel-encabezado">
+
+                                <div>
+
+                                    <h2>Disponibilidad por recurso</h2>
+
+                                    <p>
+                                        Porcentaje de mediciones disponibles.
+                                    </p>
+
+                                </div>
+
+                                <i class="bi bi-bar-chart"></i>
+
+                            </div>
+
+                            <div id="contenedorGrafico" class="grafico-reporte">
+
+                                <canvas id="graficoRecursos"></canvas>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <div class="col-xl-4">
+
+                        <article class="panel panel-reporte">
+
+                            <div class="panel-encabezado">
+
+                                <div>
+
+                                    <h2>Rendimiento promedio</h2>
+
+                                    <p>
+                                        Métricas registradas durante el periodo.
+                                    </p>
+
+                                </div>
+
+                                <i class="bi bi-speedometer2"></i>
+
+                            </div>
+
+                            <div class="rendimiento-reporte">
+
+                                <div class="rendimiento-item">
+
+                                    <div class="rendimiento-icono fondo-verde">
+                                        <i class="bi bi-cpu"></i>
+                                    </div>
+
+                                    <div class="flex-grow-1">
+                                        <span>Consumo de CPU</span>
+                                        <strong id="promedioCPU">—</strong>
+                                    </div>
+
+                                </div>
+
+                                <div class="rendimiento-item">
+
+                                    <div class="rendimiento-icono fondo-azul">
+                                        <i class="bi bi-memory"></i>
+                                    </div>
+
+                                    <div class="flex-grow-1">
+                                        <span>Memoria RAM</span>
+                                        <strong id="promedioRAM">—</strong>
+                                    </div>
+
+                                </div>
+
+                                <div class="rendimiento-item">
+
+                                    <div class="rendimiento-icono fondo-amarillo">
+                                        <i class="bi bi-device-hdd"></i>
+                                    </div>
+
+                                    <div class="flex-grow-1">
+                                        <span>Almacenamiento</span>
+                                        <strong id="promedioDisco">—</strong>
+                                    </div>
+
+                                </div>
+
+                                <div class="rendimiento-item">
+
+                                    <div class="rendimiento-icono fondo-rosa">
+                                        <i class="bi bi-speedometer2"></i>
+                                    </div>
+
+                                    <div class="flex-grow-1">
+                                        <span>Respuesta de bases de datos</span>
+                                        <strong id="promedioRespuesta">—</strong>
+                                        <span class="d-block text-secondary small">Conexiones activas promedio: <strong id="promedioConexiones">—</strong></span>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <section class="panel panel-listado mb-4">
+
+                    <div class="panel-encabezado">
+
+                        <div>
+
+                            <h2>Resumen por recurso</h2>
+
+                            <p>
+                                Resultados consolidados del periodo seleccionado.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table tabla-recursos align-middle">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Recurso</th>
+                                    <th>Mediciones</th>
+                                    <th>Disponibles</th>
+                                    <th>No disponibles</th>
+                                    <th>CPU promedio</th>
+                                    <th>RAM promedio</th>
+                                    <th>Respuesta promedio</th>
+                                    <th>Disponibilidad</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tablaReporte"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="pie-tabla">
+
+                        <span id="cantidadRecursos">0 recursos analizados</span>
+
+                    </div>
+
+                </section>
+
+                <section class="panel panel-listado mb-4">
+
+                    <div class="panel-encabezado">
+
+                        <div>
+
+                            <h2>Resumen de incidencias</h2>
+
+                            <p>
+                                Alertas generadas durante el periodo del reporte.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row g-3 resumen-incidencias">
+
+                        <div class="col-md-4">
+
+                            <div class="incidencia-reporte incidencia-alta">
+
+                                <span>
+                                    <i class="bi bi-exclamation-triangle me-2"></i>
+                                    Severidad alta
+                                </span>
+
+                                <strong id="incidenciasAltas">00</strong>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <div class="incidencia-reporte incidencia-media">
+
+                                <span>
+                                    <i class="bi bi-exclamation-circle me-2"></i>
+                                    Severidad media
+                                </span>
+
+                                <strong id="incidenciasMedias">00</strong>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <div class="incidencia-reporte incidencia-baja">
+
+                                <span>
+                                    <i class="bi bi-info-circle me-2"></i>
+                                    Severidad baja
+                                </span>
+
+                                <strong id="incidenciasBajas">00</strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table tabla-recursos align-middle">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Recurso</th>
+                                    <th>Tipo de alerta</th>
+                                    <th>Fecha y hora</th>
+                                    <th>Severidad</th>
+                                    <th>Estado actual</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tablaIncidencias"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <section class="panel conclusion-reporte mb-4">
+
+                    <div class="panel-encabezado">
+
+                        <div>
+
+                            <h2>Conclusión del reporte</h2>
+
+                            <p>
+                                Resumen general de los resultados obtenidos.
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-file-earmark-text"></i>
+
+                    </div>
+
+                    <p id="conclusionReporte"></p>
+
+                    <div class="nota-reporte">
+
+                        <i class="bi bi-info-circle"></i>
+
+                        <span>
+                            Informe generado a partir de registros almacenados.
+                            La disponibilidad corresponde a la proporción de
+                            verificaciones satisfactorias.
+                        </span>
+
+                    </div>
+
+                </section>
+
+                <section class="panel exportacion-reporte">
+
+                    <div>
+
+                        <h2>Exportar reporte</h2>
+
+                        <p>
+                            Guarda los resultados para su consulta o presentación.
+                        </p>
+
+                    </div>
+
+                    <div class="botones-exportacion">
+
+                        <button class="btn boton-exportar" id="exportarCSV">
+
+                            <i class="bi bi-filetype-csv me-2"></i>
+                            Exportar CSV
+
+                        </button>
+
+                        <button class="btn boton-principal boton-nuevo" id="imprimirReporte">
+
+                            <i class="bi bi-printer me-2"></i>
+                            Imprimir / PDF
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <footer class="dashboard-footer">
+
+                © 2026 Empresa ABC — Área de TI
+
+                <span>ABC Monitor v1.0</span>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" ></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous" ></script>
+    <script src="js/reportes.js"></script>
+
+</body>
+</html>

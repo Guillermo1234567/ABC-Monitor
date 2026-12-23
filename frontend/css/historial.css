@@ -1,0 +1,259 @@
+
+.panel-historial {
+    height: 100%;
+}
+
+.grafico-historial {
+    position: relative;
+    height: 280px;
+    margin-top: 20px;
+}
+
+.grafico-disponibilidad {
+    position: relative;
+    height: 210px;
+    margin: 15px auto;
+    max-width: 260px;
+}
+
+.resumen-disponibilidad {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--borde);
+    font-size: 12px;
+}
+
+.resumen-disponibilidad:last-child {
+    border-bottom: none;
+}
+
+.resumen-etiqueta {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #777;
+}
+
+.resumen-punto {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.punto-disponible {
+    background: #00543d;
+}
+
+.punto-no-disponible {
+    background: #e5a5df;
+}
+
+.punto-sin-verificar {
+    background: #d9d9d9;
+}
+
+.filtros-fecha {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 0 24px 22px;
+}
+
+.campo-fecha {
+    flex: 1;
+    max-width: 220px;
+    min-width: 150px;
+}
+
+.campo-fecha label {
+    display: block;
+    font-size: 11px;
+    color: #777;
+    margin-bottom: 7px;
+}
+
+.campo-fecha input {
+    min-height: 42px;
+    font-size: 12px;
+    border-color: var(--borde);
+    border-radius: 6px;
+}
+
+.boton-limpiar {
+    font-size: 12px;
+    color: #777;
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+}
+
+.boton-limpiar:hover {
+    background: #f5f5f5;
+    color: #111;
+}
+
+.fecha-registro {
+    display: block;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.hora-registro {
+    display: block;
+    font-size: 11px;
+    color: #888;
+    margin-top: 4px;
+}
+
+.metrica-historica {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.metrica-elevada {
+    color: #b52e2e;
+}
+
+.metrica-advertencia {
+    color: #987400;
+}
+
+.estado-historico {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.estado-historico::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.historico-disponible {
+    background: #e5f2ec;
+    color: #00543d;
+}
+
+.historico-no-disponible {
+    background: #fce5e5;
+    color: #b52e2e;
+}
+
+.historico-sin-verificar {
+    background: #eeeeee;
+    color: #777;
+}
+
+.paginacion-historial {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.paginacion-historial span {
+    font-size: 12px;
+    color: #777;
+}
+
+.paginacion-historial button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.historial-detalle-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.historial-detalle-icono {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    background: #e5f2ec;
+    color: #00543d;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.historial-detalle-encabezado h3 {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.historial-detalle-encabezado p {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 0;
+}
+
+.historial-detalle-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    padding: 24px 0;
+}
+
+.historial-detalle-campo small {
+    display: block;
+    color: #777;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.historial-detalle-campo span {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.historial-detalle-nota {
+    background: #f7f7f7;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    padding: 14px;
+    font-size: 12px;
+    color: #777;
+}
+
+@media (max-width: 767px) {
+    .grafico-historial {
+        height: 230px;
+    }
+
+    .campo-fecha {
+        max-width: none;
+    }
+
+    .filtros-fecha {
+        padding: 0 15px 18px;
+    }
+
+    .pie-historial {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .historial-detalle-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .historial-detalle-encabezado {
+        flex-wrap: wrap;
+    }
+}

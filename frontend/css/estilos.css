@@ -1,0 +1,243 @@
+:root {
+    --inkstone: #0a0b0c;
+    --bone: #f9f9f9;
+    --paper: #ffffff;
+    --ash: #d8d8d8;
+    --forest: #00543d;
+    --periwinkle: #abcbf9;
+    --pink: #ffbbfc;
+    --butter: #fce88b;
+
+    --borde: rgba(10, 11, 12, 0.12);
+    --radio-tarjeta: 8px;
+    --radio-input: 4px;
+    --radio-boton: 9999px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    background-color: var(--bone);
+    color: var(--inkstone);
+    margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 400;
+}
+
+.panel-presentacion {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px 64px;
+    background-color: var(--bone);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 25px;
+    letter-spacing: -1px;
+}
+
+.marca i {
+    background-color: var(--forest);
+    color: var(--paper);
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.presentacion-contenido {
+    max-width: 650px;
+    margin: 64px 0;
+}
+
+.texto-superior {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 24px;
+}
+
+.presentacion-contenido h1 {
+    font-size: clamp(40px, 4.5vw, 72px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+}
+
+.descripcion {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #666;
+    max-width: 480px;
+}
+
+.tarjeta-info {
+    background-color: var(--paper);
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--forest);
+    border-radius: var(--radio-tarjeta);
+    padding: 24px;
+    height: 100%;
+}
+
+.tarjeta-info i {
+    font-size: 24px;
+}
+
+.tarjeta-info h5 {
+    font-size: 18px;
+    margin-top: 16px;
+}
+
+.tarjeta-info p {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 0;
+}
+
+.acento-verde {
+    border-left-color: var(--forest);
+}
+
+.acento-rosa {
+    border-left-color: var(--pink);
+}
+
+.acento-azul {
+    border-left-color: var(--periwinkle);
+}
+
+.acento-amarillo {
+    border-left-color: var(--butter);
+}
+
+.panel-login {
+    background-color: var(--paper);
+    border-left: 1px solid var(--borde);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 48px;
+    position: relative;
+}
+
+.formulario-login {
+    width: 100%;
+    max-width: 400px;
+}
+
+.formulario-login h2 {
+    font-size: 48px;
+    letter-spacing: -2px;
+    margin-bottom: 16px;
+}
+
+.form-label {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.form-control {
+    min-height: 52px;
+    border: 1px solid var(--ash);
+    border-radius: var(--radio-input);
+    font-size: 14px;
+    padding: 14px 16px;
+}
+
+.form-control:focus {
+    border-color: var(--forest);
+    box-shadow: none;
+    outline: 2px solid var(--periwinkle);
+}
+
+.boton-ver {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #666;
+    padding: 4px;
+}
+
+.boton-principal {
+    background-color: var(--inkstone);
+    color: var(--paper);
+    border-radius: var(--radio-boton);
+    min-height: 52px;
+    font-size: 15px;
+    border: none;
+    transition: background-color 0.2s;
+}
+
+.boton-principal:hover,
+.boton-principal:focus-visible {
+    background-color: var(--forest);
+    color: var(--paper);
+}
+
+.aviso-seguridad {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #666;
+    font-size: 12px;
+    margin-top: 32px;
+}
+
+.pie-presentacion,
+.pie-login {
+    font-size: 12px;
+    color: #777;
+}
+
+.pie-login {
+    position: absolute;
+    bottom: 24px;
+}
+
+@media (max-width: 991px) {
+    .panel-presentacion {
+        padding: 32px;
+    }
+
+    .presentacion-contenido {
+        margin: 48px 0;
+    }
+
+    .panel-login {
+        padding: 64px 24px 96px;
+        border-left: none;
+        border-top: 1px solid var(--borde);
+    }
+}
+
+@media (max-width: 576px) {
+    .panel-presentacion {
+        padding: 24px;
+    }
+
+    .presentacion-contenido h1 {
+        font-size: 42px;
+    }
+
+    .formulario-login h2 {
+        font-size: 38px;
+    }
+}
+
+@media (min-width: 992px) {
+    .panel-presentacion {
+        padding: 32px 64px;
+    }
+
+    .presentacion-contenido {
+        margin: 32px 0;
+    }
+}
